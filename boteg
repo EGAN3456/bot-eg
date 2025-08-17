@@ -1,0 +1,30 @@
+import discord 
+from discord.ext import commands
+
+permisos= discord.Intents.default()
+permisos.message_content=True
+
+boteg=commands.Bot(command_prefix="/",intents=permisos)
+
+#eventos
+@boteg.event
+async def on_ready():
+    print("EL bot esta en linea")
+
+
+@boteg.command()
+async def hola (ctx):
+    await ctx.send(f"hola mi nombre es{boteg.user.name}")
+
+
+@boteg.command()
+async def meme (ctx):
+    await ctx.send("aqui tienes un memem divertido pra programacion.")
+    with open("img/meme3.jpeg","rb") as f:
+        picture=discord.file(f)
+    await ctx.send(file=picture)
+
+
+
+
+boteg.run("MTQwMTU4MzMyODU0NDU1OTIzNQ.G0Tq7D.DAAf7p9_khcKRj90NGDye1-1Z4qQ1AoVT4nu9c")
